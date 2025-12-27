@@ -19,7 +19,7 @@ Clone this repository into your InvokeAI `nodes/` directory:
 
 ```bash
 cd /path/to/invokeai/nodes
-git clone https://github.com/aeichhorn/invokeai-z-image-seed-variance-enhancer.git z_image_seed_variance_enhancer
+git clone https://github.com/pfannkuchensack/invokeai-z-image-seed-variance-enhancer.git z_image_seed_variance_enhancer
 ```
 
 Then restart InvokeAI. The node will appear as **"Seed Variance Enhancer - Z-Image"** in the node editor.
@@ -61,8 +61,8 @@ The strength is automatically calibrated relative to the embedding's standard de
 
 ## Compatibility
 
-- **InvokeAI**: 5.0+ (tested with 6.x)
-- **Models**: Z-Image-Turbo, Z-Image
+- **InvokeAI**: 6.10.0rc2
+- **Models**: Z-Image-Turbo
 
 ## Credits
 
