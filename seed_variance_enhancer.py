@@ -90,15 +90,15 @@ class ZImageSeedVarianceEnhancerInvocation(BaseInvocation):
         actual_strength = self.strength * embed_std
 
         # Generate seed-based noise (uniform distribution centered at 0)
-        generator = torch.Generator(device=prompt_embeds.device).manual_seed(self.seed)
-        noise = torch.rand_like(prompt_embeds, generator=generator) * 2 - 1  # [-1, 1]
+        # Use torch.manual_seed for reproducibility since rand_like doesn't accept generator
+        torch.manual_seed(self.seed)
+        noise = torch.rand_like(prompt_embeds) * 2 - 1  # [-1, 1]
         noise = noise * actual_strength
 
         # Create Bernoulli mask (which values receive noise)
-        generator = torch.Generator(device=prompt_embeds.device).manual_seed(self.seed + 1)
+        torch.manual_seed(self.seed + 1)
         noise_mask = torch.bernoulli(
-            torch.ones_like(prompt_embeds) * (self.randomize_percent / 100.0),
-            generator=generator,
+            torch.ones_like(prompt_embeds) * (self.randomize_percent / 100.0)
         ).bool()
 
         # Apply noise only to selected values
