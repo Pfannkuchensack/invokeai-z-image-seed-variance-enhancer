@@ -3,6 +3,12 @@
 [![InvokeAI](https://img.shields.io/badge/InvokeAI-Custom%20Node-blue)](https://invoke.ai/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+> [!NOTE]
+> **This node now ships with InvokeAI.** It was upstreamed in
+> [invoke-ai/InvokeAI#8753](https://github.com/invoke-ai/InvokeAI/pull/8753) and is available out of the
+> box as **Seed Variance Enhancer - Z-Image**, with Linear UI controls in the generation settings.
+> You only need this repository on InvokeAI versions older than that.
+
 A custom node for [InvokeAI](https://github.com/invoke-ai/InvokeAI) that increases variance between different seeds when using Z-Image-Turbo models.
 
 ## Problem
